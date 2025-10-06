@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Web Survey </title>
+  <style>
+    :root{
+      --bg:#fff0f6; --card:#ffffff; --ink:#333; --muted:#777;
+      --border:#f9c6d9; --accent:#ec4899; --accent2:#db2777; --danger:#e11d48;
+    }
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Arial;}
+    .wrap{max-width:860px;margin:24px auto;padding:0 12px;}
+    .card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:22px 18px;box-shadow:0 3px 10px rgba(0,0,0,.05);}
+    h1{font-size:24px;margin:0 0 6px;color:var(--accent);}
+    p.sub{color:var(--muted);margin:0 0 14px;}
+    fieldset{border:none;margin:14px 0;padding:0;}
+    legend{font-weight:700;margin-bottom:8px;color:var(--accent2);}
+    label{display:block;font-weight:600;margin:8px 0 4px;}
+    input[type="text"],input[type="email"],select,textarea{
+      width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:#fff;font:inherit;
+    }
+    textarea{min-height:110px;resize:vertical;}
+    .row{display:grid;gap:10px;}
+    @media(min-width:640px){.row.two{grid-template-columns:1fr 1fr;}}
+    .options{display:grid;gap:8px;margin-top:4px;}
+    .inline{grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;}
+    .pill{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:#ffe4ef;justify-content:center;cursor:pointer;}
+    .pill:hover{background:#ffd6e7;}
+    .note{color:var(--muted);font-size:14px;margin-top:6px;}
+    .req{color:var(--danger);margin-left:4px;}
+    .bar{height:10px;background:#fde2ef;border-radius:999px;overflow:hidden;margin:8px 0 12px;}
+    .bar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s;}
+    .barline{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:-2px;}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+    button{border:0;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .ghost{background:#fff;border:1px solid var(--border);}
+    .primary{background:var(--accent);color:#fff;}
+    .primary:hover{background:var(--accent2);}
+    .hidden{display:none !important;}
+    footer{margin-top:14px;color:var(--muted);font-size:13px;text-align:center;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Web Survey </h1>
+      <p class="sub">Web survey about our computer system. Items with <b class="req">*</b> are required. </p>
+
+      <div class="bar"><span id="bar"></span></div>
+      <div class="barline"><span>Progress</span><span id="pct">0%</span></div>
+
+      <form id="form" novalidate>
+      
+        <fieldset>
+          <legend>1) Your role <span class="req">*</span></legend>
+          <div class="row two">
+            <label>Department
+              <select name="dept" required>
+                <option value="">Select…</option>
+                <option>Manufacturing</option>
+                <option>Quality</option>
+                <option>Logistics</option>
+                <option>Sales</option>
+                <option>Finance</option>
+                <option>HR</option>
+                <option>IT</option>
+              </select>
+            </label>
+            <label>Job Title
+              <input type="text" name="title" placeholder="e.g., Office Manager" required />
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Q2 -->
+        <fieldset>
+          <legend>2) How often do you use the computer at work? <span class="req">*</span></legend>
+          <div class="options inline">
+            <label class="pill"><input type="radio" name="use" value="Daily" required />Daily</label>
+            <label class="pill"><input type="radio" name="use" value="Weekly" />Weekly</label>
+            <label class="pill"><input type="radio" name="use" value="Occasionally" />Occasionally</label>
+            <label class="pill"><input type="radio" name="use" value="Rarely" />Rarely</label>
+          </div>
+        </fieldset>
+
+        <!-- Q3 -->
+        <fieldset>
+          <legend>3) What computer tasks do you perform most often?</legend>
+          <textarea name="tasks" placeholder="Write here..."></textarea>
+        </fieldset>
+
+        <!-- Q4 -->
+        <fieldset>
+          <legend>4) How satisfied are you with the current system? <span class="req">*</span></legend>
+          <div class="options inline">
+            <label class="pill"><input type="radio" name="satisfaction" value="1" required />1 </label>
+            <label class="pill"><input type="radio" name="satisfaction" value="2" />2</label>
+            <label class="pill"><input type="radio" name="satisfaction" value="3" />3 </label>
+            <label class="pill"><input type="radio" name="satisfaction" value="4" />4</label>
+            <label class="pill"><input type="radio" name="satisfaction" value="5" />5 </label>
+          </div>
+        </fieldset>
+
+        <!-- Q5 -->
+        <fieldset>
+          <legend>5) What problems do you face with the current system?</legend>
+          <textarea name="problems" placeholder="Describe issues..."></textarea>
+        </fieldset>
+
+        <!-- Q6 -->
+        <fieldset>
+          <legend>6) Do you support implementing a new system? <span class="req">*</span></legend>
+          <div class="options inline">
+            <label class="pill"><input type="radio" name="support" value="Yes" required />Yes</label>
+            <label class="pill"><input type="radio" name="support" value="No" />No</label>
+            <label class="pill"><input type="radio" name="support" value="Not sure" />Not sure</label>
+          </div>
+        </fieldset>
+
+        <!-- Q7 -->
+        <fieldset>
+          <legend>7) What features would you like in the new system?</legend>
+          <textarea name="features" placeholder="List features..."></textarea>
+        </fieldset>
+
+        <!-- Q8 -->
+        <fieldset>
+          <legend>8) What training or support would help you use a new system?</legend>
+          <textarea name="training" placeholder="Describe needs..."></textarea>
+        </fieldset>
+
+        <div class="actions">
+          <button class="ghost" type="reset">Reset</button>
+          <button class="primary" type="submit">Submit</button>
+        </div>
+
+       
+      </form>
+
+      <div id="thanks" class="hidden">
+        <h2>Thank You! </h2>
+        <p>Your answers were saved locally. Check the console log.</p>
+        <button class="ghost" id="back">Back</button>
+      </div>
+
+      <footer>Made by Lana </footer>
+    </div>
+  </div>
+
+  <script>
+    const form=document.getElementById('form');
+    const bar=document.getElementById('bar');
+    const pct=document.getElementById('pct');
+    const thanks=document.getElementById('thanks');
+    const back=document.getElementById('back');
+    const req=['select[name="dept"]','input[name="title"]','input[name="use"]:checked','input[name="satisfaction"]:checked','input[name="support"]:checked'];
+
+    function progress(){
+      let done=0;
+      const total=5;
+      if(form.querySelector('select[name="dept"]').value) done++;
+      if(form.querySelector('input[name="title"]').value.trim()) done++;
+      if(form.querySelector('input[name="use"]:checked')) done++;
+      if(form.querySelector('input[name="satisfaction"]:checked')) done++;
+      if(form.querySelector('input[name="support"]:checked')) done++;
+      let percent=Math.round((done/total)*100);
+      bar.style.width=percent+'%';
+      pct.textContent=percent+'%';
+    }
+    form.addEventListener('input',progress);
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!form.checkValidity()){form.reportValidity();return;}
+      const data=new FormData(form);
+      const json={};
+      for(const [k,v] of data.entries())json[k]=v;
+      console.log("Web survey:",json);
+      form.classList.add('hidden');
+      thanks.classList.remove('hidden');
+    });
+    back?.addEventListener('click',()=>{thanks.classList.add('hidden');form.classList.remove('hidden');});
+  </script>
+</body>
+</html>
